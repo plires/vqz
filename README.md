@@ -87,6 +87,11 @@ DB_PASS="vqz_local"
 ENVIRONMENT="local"
 ```
 
+`BASE` (la URL que usan las redirecciones del formulario y los mails) se
+calcula sola a partir de dónde está el repo dentro del document root: `/vqz/`
+en local y `/sitio/` en producción. Si algún servidor la calcula mal, se puede
+forzar con `APP_BASE_PATH="/sitio/"` en el `.env`.
+
 ### Base de datos
 
 El dump `backup-bdd/vqz.sql` se importa **automáticamente** la primera vez
