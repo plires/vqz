@@ -14,7 +14,7 @@ vqz/                    <- este repo (raíz servida como /vqz/*)
   js/, css/, src/           frontend (entry point: src/index.js -> dist/bundle.js)
   php/                     validate-form.php (validación backend del form)
   docker/                  Dockerfile de PHP, config de nginx
-  backup-bdd/              dump de MySQL para sembrar la DB local (gitignored)
+  sql/                     schema.sql (estructura, versionado), migraciones y vqz.sql (dump real, gitignored)
 ../                    <- carpeta padre (NO es un repo git)
   .env                     variables de entorno reales (gitignored, fuera del repo)
   production.env           config de referencia de producción (fuera del repo)
@@ -96,9 +96,22 @@ algún servidor la calcula mal, se puede forzar con `APP_BASE_PATH="/"` en el
 
 ### Base de datos
 
-El dump `backup-bdd/vqz.sql` se importa **automáticamente** la primera vez
-que se crea el volumen de `db` (vía `docker-entrypoint-initdb.d`). Si ya
-existía el volumen y hace falta reimportar:
+El dump `sql/vqz.sql` se importa **automáticamente** la primera vez que se
+crea el volumen de `db` (vía `docker-entrypoint-initdb.d`).
+
+**El dump real no se versiona:** tiene las consultas reales del formulario
+(nombres, emails, teléfonos) y el repo es público. Se pasa por fuera de git.
+Si no lo tenés, copiá la estructura vacía para que la base arranque igual:
+
+```bash
+cp sql/schema.sql sql/vqz.sql
+```
+
+`sql/schema.sql` es solo la estructura de las tablas (sin datos) y ya incluye
+las columnas de consentimiento, así que sobre una base creada con ese archivo
+no hace falta correr la migración `2026-12-03-add-consent-columns-to-contacts.sql`.
+
+Si ya existía el volumen y hace falta reimportar:
 
 ```bash
 docker compose down -v db   # borra el volumen de datos de MySQL

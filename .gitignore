@@ -78,8 +78,8 @@ $RECYCLE.BIN/
 .env
 dist/bundle.js
 
-# local DB dump used to seed the Docker dev environment
-/backup-bdd
+# full DB dump with real contacts (personal data): never commit. sql/schema.sql is the versioned structure-only version
+/sql/vqz.sql
 
 # SDD tooling state
 /.atl
