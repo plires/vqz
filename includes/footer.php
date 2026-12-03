@@ -18,6 +18,10 @@
       <div class="col-md-12 col-lg-3 content_data">
         <ul>
           <li>
+            <i class="fa-brands fa-whatsapp"></i>
+            <a class="transition" target="_blank" rel="noopener" href="https://wa.me/5491135901700">+54 9 11 3590-1700</a>
+          </li>
+          <li>
             <i class="fa-solid fa-mobile-screen"></i>
             <a class="transition" target="_blank" rel="noopener" href="tel:541146331200">+54 11 4633-1200</a>
           </li>

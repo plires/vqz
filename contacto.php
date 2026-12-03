@@ -62,6 +62,15 @@
           </div>
         </div>
         <div data-aos="fade-up" class="col-md-12 content_data">
+          <h2 class="bebas">WhatsApp</h2>
+          <div class="content_data_whit_bandera">
+            <div class="content_banderas">
+              <img class="bandera" src="./img/home/icono-argentina-color.png" alt="bandera argentina whatsapp">
+            </div>
+            <p><a href="https://wa.me/5491135901700" target="_blank" rel="noopener">(+54 9 11) 3590 - 1700</a></p>
+          </div>
+        </div>
+        <div data-aos="fade-up" class="col-md-12 content_data">
           <h2 class="bebas">TelÉfono</h2>
           <div class="content_data_whit_bandera">
             <div class="content_banderas">
