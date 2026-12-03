@@ -85,7 +85,7 @@ echo "
 
 			<div class="row">
 				<div class="col-md-8 offset-md-2 col-lg-6 offset-lg-3">
-					<h2 class="bebas ultimas_unidades">entrega inmediata<br />últimas unidades</h2>
+					<h2 class="bebas ultimas_unidades">ultimas unidades<br />(local y vivienda)</h2>
 				</div>
 			</div>
 

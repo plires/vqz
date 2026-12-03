@@ -119,7 +119,7 @@ echo "
 
 			<div class="row">
 				<div class="col-md-8 offset-md-2 col-lg-6 offset-lg-3">
-					<h2 data-aos="fade-up" class="bebas ultimas_unidades">Obra 100% terminada.<br>Venta de unidades con escritura dirécta</h2>
+					<h2 data-aos="fade-up" class="bebas ultimas_unidades">ultimas 4 unidades de 4 ambientes<br>cocheras disponibles</h2>
 				</div>
 			</div>
 

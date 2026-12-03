@@ -172,7 +172,7 @@ $current = 'home';
                   </div>
                   <div class="caracteristica">
                     <img class="img-fluid" src="./img/home/icono-ultimas-unidades.png" alt="icono ultimas nicasio">
-                    <p>ÚLTIMAS UNIDADES</p>
+                    <p>ÚLTIMAS cocheras</p>
                   </div>
                 </div>
                 <a class="ver_mas transition" href="./donato-221.php">
@@ -354,7 +354,7 @@ $current = 'home';
                   </div>
                   <div class="caracteristica">
                     <img class="img-fluid" src="./img/home/icono-lanzamiento.png" alt="icono lanzamiento alberdi">
-                    <p>LANZAMIENTO DICIEMBRE 2026</p>
+                    <p>LANZAMIENTO 2027</p>
                   </div>
                   <div class="caracteristica">
                     <img class="img-fluid" src="./img/home/icono-obra.png" alt="icono obra alberdi">
@@ -385,7 +385,7 @@ $current = 'home';
                   </div>
                   <div class="caracteristica">
                     <img class="img-fluid" src="./img/home/icono-lanzamiento.png" alt="icono lanzamiento hortiguera">
-                    <p>LANZAMIENTO AGOSTO 2026</p>
+                    <p>LANZAMIENTO DICIEMBRE 2026</p>
                   </div>
                   <div class="caracteristica">
                     <img class="img-fluid" src="./img/home/icono-obra.png" alt="icono obra hortiguera">
