@@ -188,16 +188,46 @@ echo "
     <section class="container galeria">
 
       <div class="row">
+				<div class="col-md-6">
+					<a
+						data-aos="fade-up"
+						href="./img/obras-individuales/puan-888/puan-frente.jpg"
+						data-lightbox="puan"
+						data-title="Frente Puan 888"
+						data-alt="frente puan 888 large">
+						<img class="img-fluid" src="./img/obras-individuales/puan-888/puan-frente.jpg" alt="frente puan 888">
+						<div class="content">
+							<h4 class="bebas">frente</h4>
+						</div>
+					</a>
+				</div>
+
+				<div class="col-md-6">
+					<a
+						data-aos="fade-up"
+						href="./img/obras-individuales/puan-888/puan-frente-2.jpg"
+						data-lightbox="puan"
+						data-title="Contrafrente Puan 888"
+						data-alt="contrafrente puan 888 large">
+						<img class="img-fluid" src="./img/obras-individuales/puan-888/puan-frente-2.jpg" alt="frente puan 888 - 2">
+						<div class="content">
+							<h4 class="bebas">frente</h4>
+						</div>
+					</a>
+				</div>
+			</div>
+
+      <div class="row">
         <div class="col-md-12">
           <a
             data-aos="fade-up"
-            href="./img/obras-individuales/puan-888/puan-1.jpg"
+            href="./img/obras-individuales/puan-888/puan-planta-baja.jpg"
             data-lightbox="puan"
-            data-title="Vista Aerea Puan 888"
-            data-alt="Vista Aerea Puan 888 large">
-            <img class="img-fluid" src="./img/obras-individuales/puan-888/puan-1.jpg" alt="Vista Aerea Puan 888">
+            data-title="Planta Baja Puan 888"
+            data-alt="Planta Baja Puan 888 large">
+            <img class="img-fluid" src="./img/obras-individuales/puan-888/puan-planta-baja.jpg" alt="Planta Baja Puan 888">
             <div class="content">
-              <h4 class="bebas">VISTA AEREA</h4>
+              <h4 class="bebas">Planta Baja</h4>
             </div>
           </a>
         </div>
@@ -207,13 +237,45 @@ echo "
         <div class="col-md-12">
           <a
             data-aos="fade-up"
-            href="./img/obras-individuales/puan-888/puan-2.jpg"
+            href="./img/obras-individuales/puan-888/puan-cocina.jpg"
             data-lightbox="puan"
-            data-title="Frente Puan 888"
-            data-alt="Frente Puan 888 large">
-            <img class="img-fluid" src="./img/obras-individuales/puan-888/puan-2.jpg" alt="Frente Puan 888">
+            data-title="Cocina Puan 888"
+            data-alt="Cocina Puan 888 large">
+            <img class="img-fluid" src="./img/obras-individuales/puan-888/puan-cocina.jpg" alt="Cocina Puan 888">
             <div class="content">
-              <h4 class="bebas">FRENTE</h4>
+              <h4 class="bebas">Cocina</h4>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-12">
+          <a
+            data-aos="fade-up"
+            href="./img/obras-individuales/puan-888/puan-living-comedor-a.jpg"
+            data-lightbox="puan"
+            data-title="Living Comedor - Balcon Puan 888"
+            data-alt="Living Comedor - Balcon Puan 888 large">
+            <img class="img-fluid" src="./img/obras-individuales/puan-888/puan-living-comedor-a.jpg" alt="Living Comedor - Balcon Puan 888">
+            <div class="content">
+              <h4 class="bebas">Living Comedor - balcon</h4>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-12">
+          <a
+            data-aos="fade-up"
+            href="./img/obras-individuales/puan-888/puan-living-comedor-b.jpg"
+            data-lightbox="puan"
+            data-title="Living Comedor Puan 888"
+            data-alt="Living Comedor Puan 888 large">
+            <img class="img-fluid" src="./img/obras-individuales/puan-888/puan-living-comedor-b.jpg" alt="Living Comedor Puan 888">
+            <div class="content">
+              <h4 class="bebas">Living Comedor</h4>
             </div>
           </a>
         </div>
