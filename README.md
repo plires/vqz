@@ -239,7 +239,98 @@ El formulario también manda la obra/página y la URL de origen
 (`includes/parts/formulario.php`), que llegan en el mail al cliente. Si se
 agrega una página nueva con formulario, sumarla al mapa `$formOriginPages`.
 
+Después de enviar, `php/validate-form.php` redirige al inicio con **códigos**
+en la URL (`?errors=phone_invalid`, `?msg_contacto=1`), nunca con texto ni
+datos serializados. `includes/form-messages.php` traduce esos códigos a los
+textos fijos de `FORM_ERROR_MESSAGES` (los códigos desconocidos se ignoran) y
+todo valor que vuelve al formulario se imprime con `formEscape()`. Para un
+error nuevo: agregar su código y texto a `FORM_ERROR_MESSAGES` y usar el código
+en `validate-form.php`. No volver a usar `serialize`/`unserialize` ni imprimir
+`$_GET` sin escapar.
+
 ### Pendiente
 
 - Contenido real de Aviso Legal / Política de Privacidad / Política de
   Cookies (hoy son placeholders con estructura pero texto de ejemplo).
+
+## Deploy a producción (FTP)
+
+No hay deploy automático: los cambios se suben a mano por FTP con FileZilla.
+Producción se sirve en la raíz de `https://vazquez.net/`; en el FTP la carpeta
+del sitio es `/www.vazquez.net` (sitio guardado en FileZilla como `vqz`, con
+la contraseña guardada en el cliente: nunca va al repo).
+
+### 1. Elegir qué subir
+
+Partir del último commit que está en producción (`BASE_DEPLOY`) y listar lo que
+cambió desde ahí:
+
+```bash
+git diff --name-status BASE_DEPLOY..HEAD
+```
+
+**Se suben:** páginas `.php`, `includes/`, `clases/`, `php/`, `css/`, `js/`,
+`pdf/`, y de `img/` y `videos/` solo los archivos nuevos o modificados.
+
+**No se suben nunca:** `README.md`, `.gitignore`, `.engram/`, `docker/`,
+`docker-compose.yml`, `sql/` (las migraciones se ejecutan en la base, no por
+FTP), `example.env`, `node_modules/`. Tampoco `dist/bundle.js` salvo que haya
+cambiado JS y se haya generado con `npm run build` (no `npm run dev`).
+
+Si hay migraciones nuevas en `sql/`, ejecutarlas en la base de producción
+**antes** de subir el código que las necesita.
+
+Archivos que dependen entre sí se suben en la misma tanda (por ejemplo
+`includes/config.inc.php` requiere `includes/form-messages.php`: si llega uno
+sin el otro, todas las páginas fallan).
+
+### 2. Comparar contra un backup del servidor
+
+Antes de pisar nada, bajar un backup del servidor y comparar cada archivo a
+subir contra su versión en `BASE_DEPLOY`. Si el del servidor es distinto,
+alguien lo editó directo en producción: revisarlo antes de sobrescribirlo.
+
+```bash
+git show BASE_DEPLOY:ruta/al/archivo.php | diff - "/ruta/al/backup/ruta/al/archivo.php"
+```
+
+### 3. Armar la carpeta de subida
+
+Copiar desde lo commiteado (no desde el working tree) solo los archivos
+elegidos, con su estructura de carpetas:
+
+```bash
+rm -rf /tmp/vqz-ftp && mkdir -p /tmp/vqz-ftp
+git archive HEAD archivo1.php includes/archivo2.php css/archivo3.css | tar -x -C /tmp/vqz-ftp
+find /tmp/vqz-ftp -type f | sort   # revisar que estén exactamente los esperados
+```
+
+### 4. Subir con FileZilla
+
+1. Conectar al sitio `vqz` desde el Site Manager.
+2. Panel remoto: `/www.vazquez.net`. Confirmar que es la carpeta correcta
+   comparando el tamaño de algún archivo (por ejemplo `index.php`) con el
+   backup.
+3. Panel local: la carpeta de subida (`/tmp/vqz-ftp`).
+4. Seleccionar todo el contenido del panel local (sin `..`) → clic derecho →
+   **Upload**. FileZilla fusiona las carpetas con las del servidor.
+5. En "Target file already exists": **Overwrite**, tildar "Always use this
+   action" y "Apply to current queue only".
+6. Confirmar en "Successful transfers" que estén todos y que "Failed
+   transfers" esté vacío.
+
+### 5. Verificar en producción
+
+- Que las páginas tocadas respondan 200 y muestren el cambio.
+- Que los estáticos subidos sean idénticos a los del repo:
+
+```bash
+curl -s https://vazquez.net/css/archivo.css | cmp - css/archivo.css && echo IGUAL
+```
+
+- Si se tocó el formulario: hacer un envío de prueba real y confirmar que
+  llega el mail y que la redirección vuelve al inicio sin error.
+
+Por último, anotar el commit que quedó en producción para usarlo como
+`BASE_DEPLOY` la próxima vez (por ejemplo con un tag:
+`git tag -f produccion HEAD`).
