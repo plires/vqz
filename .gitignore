@@ -3,8 +3,6 @@
 /node_modules
 .phpintel
 /vendor
-/videos
-/img
 **/.DS_Store into
 
 #text editors
