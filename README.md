@@ -7,7 +7,7 @@ se sirve directamente) + un bundle único de JS/CSS armado con Webpack.
 ## Estructura del repo
 
 ```
-sitio/                  <- este repo (raíz servida como /sitio/*)
+vqz/                    <- este repo (raíz servida como /vqz/*)
   clases/                DB (PDO), mail (PHPMailer), antispam
   includes/               partials compartidos (header, footer, GTM, config)
   includes/parts/          partials más chicos (ej. formulario de contacto)
@@ -20,10 +20,10 @@ sitio/                  <- este repo (raíz servida como /sitio/*)
   production.env           config de referencia de producción (fuera del repo)
 ```
 
-**Por qué `.env` vive un nivel arriba de `sitio/`**: `includes/config.inc.php`
+**Por qué `.env` vive un nivel arriba de `vqz/`**: `includes/config.inc.php`
 carga dotenv con `Dotenv::createImmutable(__DIR__ . '/../../')`, que resuelve
-al padre de `sitio/`. Esto reproduce cómo se sirve en producción (el vhost
-apunta a la carpeta padre, y la app se accede en `/sitio/*`), así que el
+al padre de `vqz/`. Esto reproduce cómo se sirve en producción (el vhost
+apunta a la carpeta padre, y la app se accede bajo `/<carpeta-del-repo>/*`, hoy `/vqz/*` en local), así que el
 entorno local lo mantiene igual en vez de reescribir esa ruta.
 
 ## Levantar el entorno local (Docker)
@@ -31,7 +31,7 @@ entorno local lo mantiene igual en vez de reescribir esa ruta.
 Requisito: Docker Desktop corriendo.
 
 ```bash
-cd sitio
+cd vqz
 docker compose up -d --build   # primera vez (o tras cambiar el Dockerfile)
 docker compose up -d           # las siguientes
 ```
@@ -40,7 +40,7 @@ Servicios:
 
 | Servicio  | Qué es                          | Acceso                          |
 |-----------|----------------------------------|----------------------------------|
-| `nginx`   | web server (HTTP y HTTPS)        | http://localhost:8080/sitio/ · https://localhost:8443/sitio/ |
+| `nginx`   | web server (HTTP y HTTPS)        | http://localhost:8080/vqz/ · https://localhost:8443/vqz/ |
 | `php`     | PHP 8.1-FPM (igual que prod)     | (no expuesto directamente)       |
 | `db`      | MySQL 8.0                        | `localhost:3307` (host) / `db:3306` (entre contenedores) |
 | `mailpit` | atrapa el correo saliente local  | UI: http://localhost:8025 · SMTP: `localhost:1025` |
@@ -75,7 +75,7 @@ No se versiona ni se puede escribir automáticamente (está protegido). Copiar
 la plantilla y ajustar a mano:
 
 ```bash
-cp sitio/docker/env.docker.example ../.env
+cp vqz/docker/env.docker.example ../.env
 ```
 
 Valores clave para que la app hable con los contenedores:
