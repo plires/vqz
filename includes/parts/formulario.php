@@ -2,6 +2,33 @@
 // Generar token de tiempo al cargar el formulario
 $formToken = bin2hex(random_bytes(16));
 $formTime = time();
+
+// Page the inquiry comes from, so the client knows which project it is about
+$formOriginPages = [
+	'index.php'             => 'Home',
+	'contacto.php'          => 'Contacto',
+	'empresa.php'           => 'Empresa',
+	'obras-realizadas.php'  => 'Obras realizadas',
+	'alberdi-1271.php'      => 'Juan Bautista Alberdi 1271',
+	'aranguren-1061.php'    => 'Aranguren 1061',
+	'donato-221.php'        => 'Donato Alvarez 221',
+	'hortiguera-627.php'    => 'Hortiguera 627',
+	'muniz-1060.php'        => 'Muñiz 1060',
+	'nicasio-480.php'       => 'Nicasio 480',
+	'placa-casernas-12.php' => 'Plaça de les Casernas 12',
+	'puan-888.php'          => 'Puan 888',
+	'pueyrredon-434.php'    => 'Pueyrredon 434',
+	'san-honorat-24.php'    => 'San Honorat 24',
+	'san-honorat-26.php'    => 'Sant Honorat 26',
+];
+$formOriginFile = basename(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH));
+if ($formOriginFile === '' || substr($formOriginFile, -4) !== '.php') {
+	$formOriginFile = 'index.php';
+}
+$formOrigin = $formOriginPages[$formOriginFile]
+	?? ucwords(str_replace('-', ' ', substr($formOriginFile, 0, -4)));
+$formOriginUrl = (!empty($_SERVER['HTTPS']) ? 'https' : 'http') . '://' . $_SERVER['HTTP_HOST']
+	. parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 ?>
 
 <form id="form-contacto" action="./php/validate-form.php" method="post" class="needs-validation" novalidate>
@@ -14,7 +41,8 @@ $formTime = time();
 	<input name="website" type="text" value="" style="display:none !important; position:absolute; left:-9999px;" tabindex="-1" autocomplete="off">
 	<input name="url_check" type="text" value="" style="display:none !important; position:absolute; left:-9999px;" tabindex="-1" autocomplete="off">
 
-	<input name="origin" type="hidden" value="Formulario de Contacto">
+	<input name="origin" type="hidden" value="<?= htmlspecialchars($formOrigin, ENT_QUOTES, 'UTF-8') ?>">
+	<input name="origin_url" type="hidden" value="<?= htmlspecialchars($formOriginUrl, ENT_QUOTES, 'UTF-8') ?>">
 
 	<div class="inputBox">
 		<input

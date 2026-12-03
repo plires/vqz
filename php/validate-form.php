@@ -109,6 +109,20 @@ if ($data['success'] == 1 && $data['score'] >= 0.5) {
 		$_POST['phone'] = htmlspecialchars(trim($_POST['phone']), ENT_QUOTES, 'UTF-8');
 		$_POST['comments'] = htmlspecialchars(trim($_POST['comments']), ENT_QUOTES, 'UTF-8');
 
+		// Origin of the inquiry (page/project). Both come from hidden fields, so never trust them as-is
+		$origin = trim((string) ($_POST['origin'] ?? ''));
+		$origin = mb_substr($origin !== '' ? $origin : 'Formulario de Contacto', 0, 100);
+		$_POST['origin'] = htmlspecialchars($origin, ENT_QUOTES, 'UTF-8');
+
+		$originUrl = trim((string) ($_POST['origin_url'] ?? ''));
+		$originHost = parse_url($originUrl, PHP_URL_HOST);
+		$originScheme = parse_url($originUrl, PHP_URL_SCHEME);
+		$serverHost = parse_url('http://' . $_SERVER['HTTP_HOST'], PHP_URL_HOST);
+		if (!filter_var($originUrl, FILTER_VALIDATE_URL) || !in_array($originScheme, ['http', 'https'], true) || $originHost !== $serverHost) {
+			$originUrl = '';
+		}
+		$_POST['origin_url'] = htmlspecialchars($originUrl, ENT_QUOTES, 'UTF-8');
+
 		//grabamos en la base de datos
 		$save = $db->getRepoContacts()->saveContactFormContactInBDD($_POST);
 

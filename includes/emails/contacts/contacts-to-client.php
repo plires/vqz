@@ -340,7 +340,7 @@
                   </h2>
 
                   <p class="fallback-font" style="margin: 0 0 10px; font-family: 'Montserrat', sans-serif; font-size: 18px; line-height: 28px; color: #575756; text-align: left; font-weight: 400;">
-                    Recibiste una nueva consulta desde el {origin}
+                    Recibiste una nueva consulta desde la web, sobre <strong>{origin}</strong>.
                   </p>
                   <br>
                   <br>
@@ -367,6 +367,14 @@
 
                   <p class="fallback-font" style="margin: 0 0 10px; font-family: 'Montserrat', sans-serif; font-size: 16px; line-height: 26px; color: #575756; text-align: left; font-weight: 400;">
                       <strong>Fecha:</strong> {date}
+                  </p>
+
+                  <p class="fallback-font" style="margin: 0 0 10px; font-family: 'Montserrat', sans-serif; font-size: 16px; line-height: 26px; color: #575756; text-align: left; font-weight: 400;">
+                      <strong>Obra / p&aacute;gina:</strong> {origin}
+                  </p>
+
+                  <p class="fallback-font" style="margin: 0 0 10px; font-family: 'Montserrat', sans-serif; font-size: 16px; line-height: 26px; color: #575756; text-align: left; font-weight: 400; word-break: break-all;">
+                      <strong>URL de origen:</strong> {origin_url}
                   </p>
 
               </td>
