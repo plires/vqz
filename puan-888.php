@@ -87,6 +87,9 @@ echo "
           <p data-aos="fade-up">
             La planta baja suma un local comercial que aporta movimiento y comodidad al entorno, mientras que las 16 unidades ofrecen una propuesta ideal tanto para vivir como para invertir en una zona con excelente conectividad y servicios.
           </p>
+          <a data-aos="fade-up" class="btn_brochure bebas" href="./pdf/brochure-puan-888-web.pdf" download="brochure-puan-888.pdf" target="_blank" rel="noopener">
+            <i class="fa-solid fa-file-arrow-down"></i> descargar brochure
+          </a>
         </div>
       </div>
 
