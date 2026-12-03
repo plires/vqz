@@ -321,6 +321,10 @@ find /tmp/vqz-ftp -type f | sort   # revisar que estén exactamente los esperado
 
 ### 5. Verificar en producción
 
+El servidor cachea el PHP compilado (OPcache): los cambios en archivos `.php`
+pueden tardar hasta ~1 minuto en verse. Si justo después de subir el sitio
+sigue respondiendo como antes, esperar un minuto antes de suponer que falló.
+
 - Que las páginas tocadas respondan 200 y muestren el cambio.
 - Que los estáticos subidos sean idénticos a los del repo:
 
