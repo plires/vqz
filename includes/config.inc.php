@@ -4,7 +4,7 @@
 	$dotenv = Dotenv\Dotenv::createImmutable( __DIR__ . '/../../' );
 	$dotenv->load();
 
-	// URL path where this repo is served: /sitio/ in production, /vqz/ in the local Docker setup.
+	// URL path where this repo is served: / in production (site root), /vqz/ in the local Docker setup.
 	// Derived from the repo location inside the document root; APP_BASE_PATH in .env overrides it.
 	function vqzBasePath()
 	{
@@ -20,7 +20,7 @@
 			return $relative === '' ? '/' : '/' . $relative . '/';
 		}
 
-		return '/sitio/';
+		return '/';
 	}
 
 	define('BASE', (!empty($_SERVER['HTTPS']) ? 'https' : 'http') . '://' . $_SERVER['HTTP_HOST'] . vqzBasePath() );

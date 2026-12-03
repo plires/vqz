@@ -22,9 +22,10 @@ vqz/                    <- este repo (raíz servida como /vqz/*)
 
 **Por qué `.env` vive un nivel arriba de `vqz/`**: `includes/config.inc.php`
 carga dotenv con `Dotenv::createImmutable(__DIR__ . '/../../')`, que resuelve
-al padre de `vqz/`. Esto reproduce cómo se sirve en producción (el vhost
-apunta a la carpeta padre, y la app se accede bajo `/<carpeta-del-repo>/*`, hoy `/vqz/*` en local), así que el
-entorno local lo mantiene igual en vez de reescribir esa ruta.
+al padre de `vqz/`. En producción el repo es la raíz del sitio
+(`https://vazquez.net/puan-888.php`), así que el `.env` queda fuera de lo que
+se sirve por web. En local, nginx sirve la carpeta padre para poder montar el
+`.env`, por eso la app queda bajo `/vqz/*`.
 
 ## Levantar el entorno local (Docker)
 
@@ -89,8 +90,9 @@ ENVIRONMENT="local"
 
 `BASE` (la URL que usan las redirecciones del formulario y los mails) se
 calcula sola a partir de dónde está el repo dentro del document root: `/vqz/`
-en local y `/sitio/` en producción. Si algún servidor la calcula mal, se puede
-forzar con `APP_BASE_PATH="/sitio/"` en el `.env`.
+en local y `/` en producción (el sitio está en la raíz de `vazquez.net`). Si
+algún servidor la calcula mal, se puede forzar con `APP_BASE_PATH="/"` en el
+`.env`.
 
 ### Base de datos
 
