@@ -40,50 +40,6 @@ $current = 'home';
     <!-- Header -->
     <?php include_once('./includes/header.php'); ?>
 
-    <!-- Video -->
-    <!-- <section class="video first_section">
-      <div class="overlay"></div>
-      <video playsinline="playsinline" autoplay="autoplay" muted="muted" loop="loop">
-        <source src="videos/nubes.mp4" type="video/mp4">
-      </video>
-    </section> -->
-    <!-- Video end -->
-
-    <!-- Video Info -->
-    <!-- <section class="container video_info">
-      <div class="row">
-        <div class="col-md-12">
-          <div class="content">
-
-            <div data-aos="fade-right" class="img">
-              <div id="carouselExampleSlidesOnly" class="carousel slide" data-bs-ride="carousel">
-                <div class="carousel-inner">
-                  <div data-bs-interval="2500" class="carousel-item active">
-                    <img class="img-fluid" src="./img/home/edificio-header-opt-a.jpg" alt="edificio vqz constructora a">
-                  </div>
-                  <div data-bs-interval="2500" class="carousel-item">
-                    <img class="img-fluid" src="./img/home/edificio-header-opt-b.jpg" alt="edificio vqz constructora b">
-                  </div>
-                  <div data-bs-interval="2500" class="carousel-item">
-                    <img class="img-fluid" src="./img/home/edificio-header-opt-c.jpg" alt="edificio vqz constructora c">
-                  </div>
-                  <div data-bs-interval="2500" class="carousel-item">
-                    <img class="img-fluid" src="./img/home/edificio-header-opt-d.jpg" alt="edificio vqz constructora d">
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div data-aos="fade-left" class="content_frase">
-              <h1 class="bebas">estamos a la <br>altura de tus <br><span>sueños</span></h1>
-            </div>
-
-          </div>
-        </div>
-      </div>
-    </section> -->
-    <!-- Video Info end -->
-
     <!-- Slide Home -->
     <div id="carouselHomeSlides" class="carousel slide carrusel_home" data-bs-ride="carousel" data-bs-interval="3000">
       <div class="carousel-indicators">
@@ -409,7 +365,7 @@ $current = 'home';
     <!-- Proyectos end -->
 
     <!-- Nuevo Video -->
-    <section class="container new_video wow zoomIn">
+    <!-- <section class="container new_video wow zoomIn">
       <div class="row">
         <div class="col-md-12">
 
@@ -424,7 +380,7 @@ $current = 'home';
 
         </div>
       </div>
-    </section>
+    </section> -->
     <!-- Nuevo Video end -->
 
     <!-- Ubicaciones -->
@@ -437,19 +393,19 @@ $current = 'home';
 
               <div class="carousel-item active">
                 <a href="./alberdi-1271.php">
-                  <img src="./img/home/mapa-alberdi.jpg" class="d-block w-100" alt="mapa donato">
+                  <img src="./img/home/mapa-alberdi.jpg" class="d-block w-100" alt="mapa alberdi">
                 </a>
               </div>
 
               <div class="carousel-item">
                 <a href="./hortiguera-627.php">
-                  <img src="./img/home/mapa-hortiguera.jpg" class="d-block w-100" alt="mapa donato">
+                  <img src="./img/home/mapa-hortiguera.jpg" class="d-block w-100" alt="mapa hortiguera">
                 </a>
               </div>
 
               <div class="carousel-item">
                 <a href="./puan-888.php">
-                  <img src="./img/home/mapa-puan.jpg" class="d-block w-100" alt="mapa donato">
+                  <img src="./img/home/mapa-puan.jpg" class="d-block w-100" alt="mapa puan">
                 </a>
               </div>
 
