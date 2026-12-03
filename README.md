@@ -210,6 +210,15 @@ contacto se registran `consent_accepted_at` (timestamp) y `consent_ip`
 (prioriza `X-Forwarded-For`, cae a `REMOTE_ADDR`) en la tabla `contacts`
 (`clases/repoContactsSQL.php`).
 
+Esas dos columnas no están en el dump local. Si faltan, ningún envío del
+formulario se guarda ni se manda. La migración está en
+`sql/2026-12-03-add-consent-columns-to-contacts.sql` (incluye la consulta para
+verificar antes si ya existen y el rollback).
+
+El formulario también manda la obra/página y la URL de origen
+(`includes/parts/formulario.php`), que llegan en el mail al cliente. Si se
+agrega una página nueva con formulario, sumarla al mapa `$formOriginPages`.
+
 ### Pendiente
 
 - Contenido real de Aviso Legal / Política de Privacidad / Política de
