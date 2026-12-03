@@ -50,7 +50,7 @@
 
     <div class="row">
       <div class="col-md-12 content_frase">
-        <p><?= date('Y') ?> Vazquez Obras & Servicios, todos los derechos reservados.</p>
+        <p><?= date('Y') ?> VQZ, todos los derechos reservados.</p>
       </div>
       <div class="col-md-12 libre">
         <a class="transition" target="_blank" rel="noopener" href="https://librecomunicacion.net/">by Libre</a>
