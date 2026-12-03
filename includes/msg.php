@@ -4,7 +4,7 @@
     <strong>¡Datos recibidos!</strong>
     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
     <ul style="padding: 0;">
-        <li>- <?php echo $msg_contacto; ?></li>
+        <li>- <?= formEscape($msg_contacto) ?></li>
     </ul>
   </div>
 <?php endif ?>

@@ -1,38 +1,17 @@
 <?php
 
-if (isset($_GET['name'])) {
-    $name = $_GET['name'];
-  } else {
-    $name = '';
-  }
+// Values sent back by php/validate-form.php after a form submission.
+// Raw text: escape with formEscape() when printing.
+$name = formFieldFromQuery('name');
+$email = formFieldFromQuery('email');
+$phone = formFieldFromQuery('phone');
+$comments = formFieldFromQuery('comments', 5000);
 
-  if (isset($_GET['email'])) {
-    $email = $_GET['email'];
-  } else {
-    $email = '';
-  }
+// Only known error codes are accepted; they are mapped to fixed messages.
+$errors = formErrorsFromQuery($_GET['errors'] ?? null);
 
-  if (isset($_GET['phone'])) {
-    $phone = $_GET['phone'];
-  } else {
-    $phone = '';
-  }
-
-  if (isset($_GET['comments'])) {
-    $comments = $_GET['comments'];
-  } else {
-    $comments = '';
-  }
-
-  if (isset($_GET['errors'])) {
-
-    $errors = unserialize(urldecode($_GET['errors']));
-  } else {
-    $errors = '';
-  }
-
-  if (isset($_GET['msg_contacto'])) {
-    $msg_contacto = urldecode($_GET['msg_contacto']);
-  }
+if (isset($_GET['msg_contacto'])) {
+	$msg_contacto = FORM_SUCCESS_MESSAGE;
+}
 
 ?>

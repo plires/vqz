@@ -49,7 +49,7 @@ $formOriginUrl = (!empty($_SERVER['HTTPS']) ? 'https' : 'http') . '://' . $_SERV
 			required="required"
 			type="text"
 			name="name"
-			value="<?= $name ?>">
+			value="<?= formEscape($name) ?>">
 		<span>Nombre *</span>
 		<i></i>
 		<div class="invalid-feedback">
@@ -62,7 +62,7 @@ $formOriginUrl = (!empty($_SERVER['HTTPS']) ? 'https' : 'http') . '://' . $_SERV
 			required="required"
 			type="email"
 			name="email"
-			value="<?= $email ?>">
+			value="<?= formEscape($email) ?>">
 		<span>Email *</span>
 		<i></i>
 		<div class="invalid-feedback">
@@ -75,7 +75,7 @@ $formOriginUrl = (!empty($_SERVER['HTTPS']) ? 'https' : 'http') . '://' . $_SERV
 			required="required"
 			type="text"
 			name="phone"
-			value="<?= $phone ?>">
+			value="<?= formEscape($phone) ?>">
 		<span>Teléfono *</span>
 		<i></i>
 		<div class="invalid-feedback">
@@ -84,7 +84,7 @@ $formOriginUrl = (!empty($_SERVER['HTTPS']) ? 'https' : 'http') . '://' . $_SERV
 	</div>
 
 	<div class="inputBox">
-		<textarea required="required" name="comments"><?= $comments ?></textarea>
+		<textarea required="required" name="comments"><?= formEscape($comments) ?></textarea>
 		<span>Comentarios *</span>
 		<i></i>
 		<div class="invalid-feedback">

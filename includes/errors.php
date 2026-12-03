@@ -6,7 +6,7 @@
     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
     <ul style="padding: 0;">
       <?php foreach ($errors as $error) { ?>
-        <li>- <?php echo $error; ?></li>
+        <li>- <?= formEscape($error) ?></li>
       <?php } ?>
     </ul>
   </div>

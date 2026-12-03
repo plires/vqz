@@ -41,10 +41,9 @@ class RepoContactsSQL extends repoContacts
       return $save;
     } catch (Exception $e) {
 
-      $section = $_POST['section'];
-      $errors['base'] = 'Error al grabar datos intente nuevamente por favor';
+      $errors['base'] = 'db_failed';
 
-      header("Location: " . BASE . "index.php?errors=" . urlencode(serialize($errors)) . "#error");
+      header("Location: " . BASE . formErrorRedirectUrl($errors));
       die();
     }
   }

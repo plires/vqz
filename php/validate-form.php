@@ -17,29 +17,29 @@ $userIP = $_SERVER['REMOTE_ADDR'];
 
 // 1. Verificar Honeypot
 if (!$antiSpam->checkHoneypot($_POST)) {
-	$errors['spam'] = 'Solicitud rechazad. Verificá los datos ingresados.';
-	header("Location: " . BASE . "index.php?errors=" . urlencode(serialize($errors)) . "#error");
+	$errors['spam'] = 'spam_rejected';
+	header("Location: " . BASE . formErrorRedirectUrl($errors));
 	exit;
 }
 
 // 2. Verificar timing del formulario
 if (!$antiSpam->checkFormTiming($_POST)) {
-	$errors['spam'] = 'Por favor, tómate tu tiempo para llenar el formulario.';
-	header("Location: " . BASE . "index.php?errors=" . urlencode(serialize($errors)) . "#error");
+	$errors['spam'] = 'spam_timing';
+	header("Location: " . BASE . formErrorRedirectUrl($errors));
 	exit;
 }
 
 // 3. Verificar rate limiting
 if (!$antiSpam->checkRateLimit($userIP)) {
-	$errors['spam'] = 'Has excedido el límite de envíos. Por favor, intenta más tarde.';
-	header("Location: " . BASE . "index.php?errors=" . urlencode(serialize($errors)) . "#error");
+	$errors['spam'] = 'rate_limit';
+	header("Location: " . BASE . formErrorRedirectUrl($errors));
 	exit;
 }
 
 // 4. Verificar referer
 if (!$antiSpam->checkReferer()) {
-	$errors['spam'] = 'Solicitud rechazada. Verificá los datos ingresados.';
-	header("Location: " . BASE . "index.php?errors=" . urlencode(serialize($errors)) . "#error");
+	$errors['spam'] = 'spam_rejected';
+	header("Location: " . BASE . formErrorRedirectUrl($errors));
 	exit;
 }
 
@@ -51,54 +51,54 @@ if ($data['success'] == 1 && $data['score'] >= 0.5) {
 	// === VERIFICACIONES DE CAMPOS ===
 
 	if ($app->emptyInput($_POST['name'])) {
-		$errors['error_name'] = 'Ingresa tu nombre';
+		$errors['error_name'] = 'name_empty';
 	} else {
 		$name = $_POST['name'];
 
 		// Detectar gibberish
 		if (!$antiSpam->isValidHumanText($name)) {
-			$errors['error_name'] = 'Por favor ingresa un nombre válido';
+			$errors['error_name'] = 'name_invalid';
 		}
 
 		// Verificar contenido spam en nombre
 		if (!$antiSpam->checkSpamContent($name)) {
-			$errors['error_name'] = 'El nombre contiene contenido no permitido';
+			$errors['error_name'] = 'name_spam';
 		}
 	}
 
 	// Validación mejorada de email
 	if (!$antiSpam->validateEmail($_POST['email'])) {
-		$errors['error_email'] = 'Por favor ingresa un email válido';
+		$errors['error_email'] = 'email_invalid';
 	} else {
 		$email = $_POST['email'];
 	}
 
 	// Validación mejorada de teléfono
 	if (!$antiSpam->validatePhone($_POST['phone'])) {
-		$errors['error_phone'] = 'Por favor ingresa un teléfono válido';
+		$errors['error_phone'] = 'phone_invalid';
 	} else {
 		$phone = $_POST['phone'];
 	}
 
 	if ($app->emptyInput($_POST['comments'])) {
-		$errors['error_comments'] = 'Ingresa tu consulta';
+		$errors['error_comments'] = 'comments_empty';
 	} else {
 		$comments = $_POST['comments'];
 
 		// Detectar gibberish
 		if (!$antiSpam->isValidHumanText($comments)) {
-			$errors['error_comments'] = 'Por favor ingresa un mensaje válido';
+			$errors['error_comments'] = 'comments_invalid';
 		}
 
 		// Verificar contenido spam en comentarios
 		if (!$antiSpam->checkSpamContent($comments)) {
-			$errors['error_comments'] = 'El mensaje contiene contenido no permitido';
+			$errors['error_comments'] = 'comments_spam';
 		}
 	}
 
 	// Validación de aceptación de la Política de Privacidad (GDPR)
 	if (empty($_POST['consent_privacy'])) {
-		$errors['error_consent'] = 'Tenés que aceptar la Política de Privacidad para continuar';
+		$errors['error_consent'] = 'consent_required';
 	}
 
 	if (!isset($errors)) {
@@ -131,22 +131,25 @@ if ($data['success'] == 1 && $data['score'] >= 0.5) {
 		$sendUser = $app->sendEmail('Usuario', 'Contacto Usuario', $_POST);
 
 		if ($sendClient) {
-			$msg_contacto = 'Mensaje recibido. Le contestaremos a la brevedad. Muchas gracias!';
-			header("Location: " . BASE . "index.php?msg_contacto=" . urlencode($msg_contacto) . "#msg_contacto");
+			header("Location: " . BASE . formSuccessRedirectUrl());
 			exit;
 		} else {
-			$errors['mail'] = 'Error al enviar la consulta, por favor intente nuevamente';
-			header("Location: " . BASE . "index.php?errors=" . urlencode(serialize($errors)) . "#error");
+			$errors['mail'] = 'mail_failed';
+			header("Location: " . BASE . formErrorRedirectUrl($errors));
 			exit;
 		}
 	} else {
 		$phone = $_POST['phone'];
-		header("Location: " . BASE . "index.php?name=$name&email=$email&phone=$phone&errors=" . urlencode(serialize($errors)) . "#error");
+		header("Location: " . BASE . formErrorRedirectUrl($errors, [
+			'name' => is_string($_POST['name'] ?? null) ? $_POST['name'] : '',
+			'email' => is_string($_POST['email'] ?? null) ? $_POST['email'] : '',
+			'phone' => is_string($_POST['phone'] ?? null) ? $_POST['phone'] : '',
+		]));
 		exit;
 	}
 } else {
 	// Robot detectado por reCAPTCHA
-	$errors['robot'] = 'Verificación de seguridad fallida. Por favor intenta nuevamente.';
-	header("Location: " . BASE . "index.php?errors=" . urlencode(serialize($errors)) . "#error");
+	$errors['robot'] = 'recaptcha_failed';
+	header("Location: " . BASE . formErrorRedirectUrl($errors));
 	exit;
 }
