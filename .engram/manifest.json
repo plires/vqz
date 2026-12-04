@@ -40,6 +40,14 @@
       "sessions": 1,
       "memories": 1,
       "prompts": 0
+    },
+    {
+      "id": "e27dad01",
+      "created_by": "pablo",
+      "created_at": "2026-12-04T15:42:24.499289Z",
+      "sessions": 1,
+      "memories": 3,
+      "prompts": 0
     }
   ]
 }
