@@ -636,6 +636,19 @@ footer .content_data li {
   margin-bottom: 20px;
 }
 
+/* WhatsApp contact in the footer: brand green icon, darker brand green number (readable on white) */
+footer .footer_whatsapp i {
+  color: #25d366;
+}
+
+footer .footer_whatsapp a {
+  color: #128c7e;
+}
+
+footer .footer_whatsapp a:hover {
+  color: #075e54;
+}
+
 footer .content_frase p {
   color: grey;
   font-size: 0.75rem;

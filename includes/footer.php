@@ -17,7 +17,7 @@
 
       <div class="col-md-12 col-lg-3 content_data">
         <ul>
-          <li>
+          <li class="footer_whatsapp">
             <i class="fa-brands fa-whatsapp"></i>
             <a class="transition" target="_blank" rel="noopener" href="https://wa.me/5491135901700">+54 9 11 3590-1700</a>
           </li>
