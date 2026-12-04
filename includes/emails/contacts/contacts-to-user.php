@@ -340,7 +340,7 @@
                   </h2>
 
                   <p class="fallback-font" style="margin: 0 0 10px; font-family: 'Montserrat', sans-serif; font-size: 18px; line-height: 28px; color: #575756; text-align: left; font-weight: 400;">
-                    Desde {name_client} queremos agradecer tu mensaje. En poco tiempo estar&aacute; respondiendo a tu consulta un asesor personal.
+                    Desde {name_client} queremos agradecer tu mensaje. En breve, estar&aacute; respondiendo a tu consulta un asesor personal.
                   </p>
                   <br>
                   <br>
@@ -381,14 +381,11 @@
           <tr style="background-color: #000000;">
               <td style="background-color: #000000; text-align: center; padding: 40px;">
 
-                <p class="fallback-font" style="margin: 0 0 10px; margin-bottom: 20px; font-family: 'Montserrat', sans-serif; font-size: 16px; line-height: 26px; color: #FFFFFF; text-align: center; font-weight: 400;">
-                  <strong>¿Necesitas realizar otra consulta?</strong>
-                </p>
                   <!-- Button : BEGIN -->
                   <table align="center" role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin: auto;">
                       <tr>
                           <td class="button-td button-td-primary" style="border-radius: 4px; background: #FFFFFF;">
-                              <a class="fallback-font button-a button-a-primary" target="_blank" rel="noopener" href="{base}" style="background: #FFFFFF; border: 1px solid #FFFFFF; font-family: 'Montserrat', sans-serif; font-size: 18px; line-height: 28px; font-weight: 700; text-decoration: none; padding: 10px 20px; color: #000000; display: block; border-radius: 4px;">VER MÁS
+                              <a class="fallback-font button-a button-a-primary" target="_blank" rel="noopener" href="{base}" style="background: #FFFFFF; border: 1px solid #FFFFFF; font-family: 'Montserrat', sans-serif; font-size: 18px; line-height: 28px; font-weight: 700; text-decoration: none; padding: 10px 20px; color: #000000; display: block; border-radius: 4px;">Ver otros proyectos
                               </a>
                           </td>
                       </tr>
