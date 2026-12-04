@@ -273,11 +273,11 @@ la contraseña guardada en el cliente: nunca va al repo).
 
 ### 1. Elegir qué subir
 
-Partir del último commit que está en producción (`BASE_DEPLOY`) y listar lo que
-cambió desde ahí:
+El tag `produccion` marca el último commit que está en producción. Listar lo
+que cambió desde ahí:
 
 ```bash
-git diff --name-status BASE_DEPLOY..HEAD
+git diff --name-status produccion..HEAD
 ```
 
 **Se suben:** páginas `.php`, `includes/`, `clases/`, `php/`, `css/`, `js/`,
@@ -295,15 +295,38 @@ Archivos que dependen entre sí se suben en la misma tanda (por ejemplo
 `includes/config.inc.php` requiere `includes/form-messages.php`: si llega uno
 sin el otro, todas las páginas fallan).
 
-### 2. Comparar contra un backup del servidor
+### 2. Backup de lo que se va a reemplazar
 
-Antes de pisar nada, bajar un backup del servidor y comparar cada archivo a
-subir contra su versión en `BASE_DEPLOY`. Si el del servidor es distinto,
-alguien lo editó directo en producción: revisarlo antes de sobrescribirlo.
+Antes de pisar nada, bajar del servidor una copia de las carpetas que contienen
+los archivos a subir. Sirve para volver atrás si algo sale mal.
+
+1. Crear una carpeta local para el backup con la fecha, por ejemplo
+   `~/Desktop/backup temporal/vqz-antes-deploy-AAAA-MM-DD/`.
+2. En FileZilla, panel local: esa carpeta. Panel remoto: `/www.vazquez.net`.
+3. Ordenar la lista remota por **Filename** (las carpetas quedan arriba),
+   seleccionar con Cmd+clic las carpetas involucradas (por ejemplo `includes`,
+   `php`, `clases`, `css`) → clic derecho → **Download**.
+4. Para subcarpetas (por ejemplo `img/email`), crear la misma estructura en el
+   backup (`img/`), entrar a `/www.vazquez.net/img` y bajar `email` ahí.
+5. Confirmar en "Successful transfers" que no haya fallidas.
+
+Después, comparar cada archivo a subir contra su versión en `produccion`. Si el
+del servidor es distinto, alguien lo editó directo en producción: revisarlo
+antes de sobrescribirlo.
 
 ```bash
-git show BASE_DEPLOY:ruta/al/archivo.php | diff - "/ruta/al/backup/ruta/al/archivo.php"
+B="$HOME/Desktop/backup temporal/vqz-antes-deploy-AAAA-MM-DD"
+for f in $(git diff --name-only produccion..HEAD); do
+  [ -f "$B/$f" ] || { echo "nuevo: $f"; continue; }
+  git show produccion:"$f" | cmp -s - "$B/$f" && echo "OK: $f" || echo "DISTINTO: $f"
+done
 ```
+
+(README, `.engram/` y demás archivos que no se suben aparecen como "nuevo";
+se ignoran.)
+
+**Para revertir:** subir con FileZilla las carpetas del backup sobre
+`/www.vazquez.net`, de la misma forma que una subida normal.
 
 ### 3. Armar la carpeta de subida
 
@@ -346,6 +369,9 @@ curl -s https://vazquez.net/css/archivo.css | cmp - css/archivo.css && echo IGUA
 - Si se tocó el formulario: hacer un envío de prueba real y confirmar que
   llega el mail y que la redirección vuelve al inicio sin error.
 
-Por último, anotar el commit que quedó en producción para usarlo como
-`BASE_DEPLOY` la próxima vez (por ejemplo con un tag:
-`git tag -f produccion HEAD`).
+Por último, mover el tag `produccion` al commit que quedó subido y publicarlo:
+
+```bash
+git tag -fa produccion -m "Código en producción (vazquez.net) al AAAA-MM-DD" HEAD
+git push -f origin produccion
+```
