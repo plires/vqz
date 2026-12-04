@@ -25,10 +25,22 @@ $formOriginFile = basename(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH));
 if ($formOriginFile === '' || substr($formOriginFile, -4) !== '.php') {
 	$formOriginFile = 'index.php';
 }
-$formOrigin = $formOriginPages[$formOriginFile]
+// Property pages use the same name as the property dropdown (includes/form-properties.php)
+$formOrigin = formPropertyLabel(substr($formOriginFile, 0, -4))
+	?? $formOriginPages[$formOriginFile]
 	?? ucwords(str_replace('-', ' ', substr($formOriginFile, 0, -4)));
 $formOriginUrl = (!empty($_SERVER['HTTPS']) ? 'https' : 'http') . '://' . $_SERVER['HTTP_HOST']
 	. parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+
+// Property preselected in the dropdown: the one sent back after a validation error,
+// otherwise the property of the page the form is on (none on Home, Contacto, etc.).
+$formPropertySelected = formFieldFromQuery('property', 50);
+if (formPropertyLabel($formPropertySelected) === null) {
+	$formPropertySelected = substr($formOriginFile, 0, -4);
+}
+if (formPropertyLabel($formPropertySelected) === null) {
+	$formPropertySelected = '';
+}
 ?>
 
 <form id="form-contacto" action="./php/validate-form.php" method="post" class="needs-validation" novalidate>
@@ -80,6 +92,25 @@ $formOriginUrl = (!empty($_SERVER['HTTPS']) ? 'https' : 'http') . '://' . $_SERV
 		<i></i>
 		<div class="invalid-feedback">
 			Ingresá tu teléfono
+		</div>
+	</div>
+
+	<div class="inputBox inputBox_select">
+		<select required="required" name="property" id="form_property">
+			<option value="" <?= $formPropertySelected === '' ? 'selected' : '' ?> disabled>Seleccioná una opción</option>
+			<?php foreach (FORM_PROPERTY_GROUPS as $country => $properties): ?>
+				<optgroup label="<?= formEscape($country) ?>">
+					<?php foreach ($properties as $key => $label): ?>
+						<option value="<?= formEscape($key) ?>" <?= $formPropertySelected === $key ? 'selected' : '' ?>><?= formEscape($label) ?></option>
+					<?php endforeach ?>
+				</optgroup>
+			<?php endforeach ?>
+			<option value="<?= formEscape(FORM_GENERAL_INQUIRY) ?>" <?= $formPropertySelected === FORM_GENERAL_INQUIRY ? 'selected' : '' ?>><?= formEscape(FORM_GENERAL_INQUIRY_LABEL) ?></option>
+		</select>
+		<span>Propiedad *</span>
+		<i></i>
+		<div class="invalid-feedback">
+			Seleccioná una propiedad o consulta general
 		</div>
 	</div>
 

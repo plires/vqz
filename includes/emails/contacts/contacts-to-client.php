@@ -324,7 +324,7 @@
               <td style="padding: 10px 5px; vertical-align: middle;">
                   
                   <h1 class="fallback-font" style="margin: 0px!important; font-family: 'Montserrat', sans-serif; font-size: 20px; color: #FFFFFF; text-align: center; font-weight: 700;">
-                      <strong>Nueva consulta desde {origin}</strong>
+                      <strong>Nueva consulta: {property}</strong>
                   </h1>
 
               </td>
@@ -340,7 +340,7 @@
                   </h2>
 
                   <p class="fallback-font" style="margin: 0 0 10px; font-family: 'Montserrat', sans-serif; font-size: 18px; line-height: 28px; color: #575756; text-align: left; font-weight: 400;">
-                    Recibiste una nueva consulta desde la web, sobre <strong>{origin}</strong>.
+                    Recibiste una nueva consulta desde la web. Propiedad: <strong>{property}</strong>.
                   </p>
                   <br>
                   <br>
@@ -370,7 +370,11 @@
                   </p>
 
                   <p class="fallback-font" style="margin: 0 0 10px; font-family: 'Montserrat', sans-serif; font-size: 16px; line-height: 26px; color: #575756; text-align: left; font-weight: 400;">
-                      <strong>Obra / p&aacute;gina:</strong> {origin}
+                      <strong>Propiedad:</strong> {property}
+                  </p>
+
+                  <p class="fallback-font" style="margin: 0 0 10px; font-family: 'Montserrat', sans-serif; font-size: 16px; line-height: 26px; color: #575756; text-align: left; font-weight: 400;">
+                      <strong>Enviada desde:</strong> {origin}
                   </p>
 
                   <p class="fallback-font" style="margin: 0 0 10px; font-family: 'Montserrat', sans-serif; font-size: 16px; line-height: 26px; color: #575756; text-align: left; font-weight: 400; word-break: break-all;">

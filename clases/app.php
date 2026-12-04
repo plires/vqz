@@ -93,7 +93,7 @@ use PHPMailer\PHPMailer\Exception;
 
         case 'Contacto Cliente':
           $template_email = $this->selectEmailTemplate($post, 'to_client');
-          $subject = 'Nueva consulta web - ' . html_entity_decode($post['origin'], ENT_QUOTES, 'UTF-8');
+          $subject = 'Nueva consulta web - ' . html_entity_decode($post['property'] ?? $post['origin'], ENT_QUOTES, 'UTF-8');
           break;
         
         case 'Contacto Usuario':
@@ -144,6 +144,7 @@ use PHPMailer\PHPMailer\Exception;
         '{whatsapp_show_client}',
         '{origin}',
         '{origin_url}',
+        '{property}',
         '{name_user}',
         '{email_user}',
         '{phone_user}',
@@ -161,6 +162,7 @@ use PHPMailer\PHPMailer\Exception;
         $_ENV['PHONE_SHOW_CLIENT'],
         $post['origin'],
         ($post['origin_url'] ?? '') !== '' ? $post['origin_url'] : 'No disponible',
+        $post['property'] ?? $post['origin'],
         $post['name'],
         $post['email'],
         $post['phone'],

@@ -26,5 +26,6 @@
 	define('BASE', (!empty($_SERVER['HTTPS']) ? 'https' : 'http') . '://' . $_SERVER['HTTP_HOST'] . vqzBasePath() );
 
 	require_once __DIR__ . '/form-messages.php';
+	require_once __DIR__ . '/form-properties.php';
 
 ?>

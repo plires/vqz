@@ -235,9 +235,20 @@ formulario se guarda ni se manda. La migración está en
 `sql/2026-12-03-add-consent-columns-to-contacts.sql` (incluye la consulta para
 verificar antes si ya existen y el rollback).
 
-El formulario también manda la obra/página y la URL de origen
-(`includes/parts/formulario.php`), que llegan en el mail al cliente. Si se
-agrega una página nueva con formulario, sumarla al mapa `$formOriginPages`.
+El formulario tiene un desplegable **obligatorio** de propiedad, con las
+propiedades disponibles agrupadas por país y la opción "Consulta general". La
+lista vive en un solo lugar, `includes/form-properties.php`
+(`FORM_PROPERTY_GROUPS`), y la usan el desplegable, la validación del servidor
+(solo acepta valores de la lista) y los mails. En la página de una propiedad
+el desplegable viene preseleccionado con esa propiedad. **Al sumar o quitar una
+propiedad del menú (`includes/header.php`), actualizar también esa lista**: la
+clave es el nombre del archivo sin `.php`.
+
+La propiedad elegida va en el asunto y el cuerpo del mail al cliente, en el
+mail de agradecimiento al usuario y en la columna `origin` de `contacts`. El
+mail al cliente además muestra la página desde donde se envió y su URL. Si se
+agrega una página nueva con formulario que no es una propiedad, sumarla al mapa
+`$formOriginPages` de `includes/parts/formulario.php`.
 
 Después de enviar, `php/validate-form.php` redirige al inicio con **códigos**
 en la URL (`?errors=phone_invalid`, `?msg_contacto=1`), nunca con texto ni

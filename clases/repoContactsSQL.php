@@ -31,7 +31,8 @@ class RepoContactsSQL extends repoContacts
       $stmt->bindValue(":email", $post['email'], PDO::PARAM_STR);
       $stmt->bindValue(":phone", $post['phone'], PDO::PARAM_STR);
       $stmt->bindValue(":comments", $post['comments'], PDO::PARAM_STR);
-      $stmt->bindValue(":origin", $post['origin'], PDO::PARAM_STR);
+      // `origin` stores the property selected in the form (falls back to the page name)
+      $stmt->bindValue(":origin", $post['property'] ?? $post['origin'], PDO::PARAM_STR);
       $stmt->bindValue(":created_at", date("Y-m-d H:i:s"), PDO::PARAM_STR);
       $stmt->bindValue(":consent_accepted_at", date("Y-m-d H:i:s"), PDO::PARAM_STR);
       $stmt->bindValue(":consent_ip", $this->getRequestIp(), PDO::PARAM_STR);

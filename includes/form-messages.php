@@ -19,6 +19,7 @@ const FORM_ERROR_MESSAGES = [
 	'comments_empty'   => 'Ingresa tu consulta',
 	'comments_invalid' => 'Por favor ingresa un mensaje válido',
 	'comments_spam'    => 'El mensaje contiene contenido no permitido',
+	'property_required' => 'Seleccioná la propiedad sobre la que querés consultar',
 	'consent_required' => 'Tenés que aceptar la Política de Privacidad para continuar',
 	'mail_failed'      => 'Error al enviar la consulta, por favor intente nuevamente',
 	'recaptcha_failed' => 'Verificación de seguridad fallida. Por favor intenta nuevamente.',

@@ -96,6 +96,12 @@ if ($data['success'] == 1 && $data['score'] >= 0.5) {
 		}
 	}
 
+	// Property the inquiry is about (required dropdown, only known options are accepted)
+	$propertyLabel = formPropertyLabel($_POST['property'] ?? null);
+	if ($propertyLabel === null) {
+		$errors['error_property'] = 'property_required';
+	}
+
 	// Validación de aceptación de la Política de Privacidad (GDPR)
 	if (empty($_POST['consent_privacy'])) {
 		$errors['error_consent'] = 'consent_required';
@@ -123,6 +129,9 @@ if ($data['success'] == 1 && $data['score'] >= 0.5) {
 		}
 		$_POST['origin_url'] = htmlspecialchars($originUrl, ENT_QUOTES, 'UTF-8');
 
+		// Selected property label (from the fixed list, escaped for the HTML emails)
+		$_POST['property'] = htmlspecialchars($propertyLabel, ENT_QUOTES, 'UTF-8');
+
 		//grabamos en la base de datos
 		$save = $db->getRepoContacts()->saveContactFormContactInBDD($_POST);
 
@@ -144,6 +153,7 @@ if ($data['success'] == 1 && $data['score'] >= 0.5) {
 			'name' => is_string($_POST['name'] ?? null) ? $_POST['name'] : '',
 			'email' => is_string($_POST['email'] ?? null) ? $_POST['email'] : '',
 			'phone' => is_string($_POST['phone'] ?? null) ? $_POST['phone'] : '',
+			'property' => $propertyLabel !== null ? $_POST['property'] : '',
 		]));
 		exit;
 	}
