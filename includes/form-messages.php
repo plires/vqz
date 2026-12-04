@@ -26,7 +26,9 @@ const FORM_ERROR_MESSAGES = [
 	'db_failed'        => 'Error al grabar datos intente nuevamente por favor',
 ];
 
-const FORM_SUCCESS_MESSAGE = 'Mensaje recibido. Le contestaremos a la brevedad. Muchas gracias!';
+// Success notice shown after a form submission: bold title + detail line below
+const FORM_SUCCESS_TITLE = 'Mensaje recibido.';
+const FORM_SUCCESS_DETAIL = 'Le contestaremos a la brevedad.';
 
 /**
  * Build the URL (relative to BASE) to send the visitor back with error codes.

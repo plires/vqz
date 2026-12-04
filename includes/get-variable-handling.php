@@ -11,7 +11,7 @@ $comments = formFieldFromQuery('comments', 5000);
 $errors = formErrorsFromQuery($_GET['errors'] ?? null);
 
 if (isset($_GET['msg_contacto'])) {
-	$msg_contacto = FORM_SUCCESS_MESSAGE;
+	$msg_contacto = true;
 }
 
 ?>
