@@ -186,11 +186,11 @@ $current = 'home';
                   </div>
                   <div class="caracteristica">
                     <img class="img-fluid" src="./img/home/icono-entrega.png" alt="icono entrega aranguren">
-                    <p>ENTREGA AGOSTO 2026</p>
+                    <p>ENTREGA INMEDIATA</p>
                   </div>
                   <div class="caracteristica">
-                    <img class="img-fluid" src="./img/home/icono-obra.png" alt="icono obra aranguren">
-                    <p>EN OBRA</p>
+                    <img class="img-fluid" src="./img/home/icono-ultimas-unidades.png" alt="icono ultimas muniz">
+                    <p>ÚLTIMAS UNIDADES</p>
                   </div>
                 </div>
                 <a class="ver_mas transition" href="./muniz-1060.php">
