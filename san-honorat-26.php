@@ -136,7 +136,7 @@ echo "
 
           <div data-aos="fade-up" class="etapa">
             <div class="content_number">
-              <p id="extructuras" data-value="5" class="percentage bebas">5</p><span class="bebas">%</span>
+              <p id="extructuras" data-value="100" class="percentage bebas">100</p><span class="bebas">%</span>
             </div>
             <span class="circle">
               <i class="fa-solid fa-bars-progress"></i>
@@ -146,7 +146,7 @@ echo "
 
           <div data-aos="fade-up" class="etapa">
             <div class="content_number">
-              <p id="mamposteria" data-value="0" class="percentage bebas">0</p><span class="bebas">%</span>
+              <p id="mamposteria" data-value="100" class="percentage bebas">100</p><span class="bebas">%</span>
             </div>
             <span class="circle">
               <i class="fa-solid fa-bars-progress"></i>
@@ -156,7 +156,7 @@ echo "
 
           <div data-aos="fade-up" class="etapa">
             <div class="content_number">
-              <p id="instalaciones" data-value="0" class="percentage bebas">0</p><span class="bebas">%</span>
+              <p id="instalaciones" data-value="90" class="percentage bebas">90</p><span class="bebas">%</span>
             </div>
             <span class="circle">
               <i class="fa-solid fa-bars-progress"></i>
@@ -166,7 +166,7 @@ echo "
 
           <div data-aos="fade-up" class="etapa">
             <div class="content_number">
-              <p id="terminaciones" data-value="0" class="percentage bebas">0</p><span class="bebas">%</span>
+              <p id="terminaciones" data-value="30" class="percentage bebas">30</p><span class="bebas">%</span>
             </div>
             <span class="circle last">
               <i class="fa-solid fa-bars-progress"></i>
@@ -184,39 +184,75 @@ echo "
 
       <div class="row">
         <div class="col-md-6">
-          <a data-aos="fade-up" href="./img/obras-individuales/san-honorat-26/obra-3-large.jpg"
-            data-lightbox="san_honorat_26" data-title="Estructuras Sant Honorat 26" data-alt="Estructuras sant honorat 26 large">
-            <img class="img-fluid" src="./img/obras-individuales/san-honorat-26/obra-3.jpg"
-              alt="Estructuras sant honorat 26">
+          <a
+            data-aos="fade-up"
+            href="./img/obras-individuales/san-honorat-26/sant-honorat-frente-1.jpg"
+            data-lightbox="san_honorat_26"
+            data-title="Frente Sant Honorat 26"
+            data-alt="Frente Sant Honorat 26 large">
+            <img class="img-fluid" src="./img/obras-individuales/san-honorat-26/sant-honorat-frente-1.jpg" alt="Frente Sant Honorat 26">
             <div class="content">
-              <h4 class="bebas">FRENTE</h4>
+              <h4 class="bebas">Frente</h4>
             </div>
           </a>
         </div>
 
         <div class="col-md-6">
-          <a data-aos="fade-up" href="./img/obras-individuales/san-honorat-26/obra-2-large.jpg"
-            data-lightbox="san_honorat_26" data-title="Estructuras Sant Honorat 26"
-            data-alt="Estructuras sant honorat 26 large -2">
-            <img class="img-fluid" src="./img/obras-individuales/san-honorat-26/obra-2.jpg"
-              alt="Estructuras sant honorat 26 - 2">
+          <a
+            data-aos="fade-up"
+            href="./img/obras-individuales/san-honorat-26/sant-honorat-frente-2.jpg"
+            data-lightbox="san_honorat_26"
+            data-title="Frente 2 Sant Honorat 26"
+            data-alt="Frente 2 Sant Honorat 26 large">
+            <img class="img-fluid" src="./img/obras-individuales/san-honorat-26/sant-honorat-frente-2.jpg" alt="Frente 2 Sant Honorat 26">
             <div class="content">
-              <h4 class="bebas">ESTRUCTURAS</h4>
+              <h4 class="bebas">Frente</h4>
             </div>
           </a>
         </div>
       </div>
 
       <div class="row">
-
-        <div class="col-md-12">
-          <a data-aos="fade-up" href="./img/obras-individuales/san-honorat-26/obra-1-large.jpg"
-            data-lightbox="san_honorat_26" data-title="Estructuras Sant Honorat 26"
-            data-alt="Estructuras sant honorat 26 large - 1">
-            <img class="img-fluid" src="./img/obras-individuales/san-honorat-26/obra-1-large.jpg"
-              alt="Estructuras sant honorat 26 - 1">
+        <div class="col-md-6">
+          <a
+            data-aos="fade-up"
+            href="./img/obras-individuales/san-honorat-26/sant-honorat-fachada.jpg"
+            data-lightbox="san_honorat_26"
+            data-title="Fachada Sant Honorat 26"
+            data-alt="Fachada Sant Honorat 26 large">
+            <img class="img-fluid" src="./img/obras-individuales/san-honorat-26/sant-honorat-fachada.jpg" alt="Fachada Sant Honorat 26">
             <div class="content">
-              <h4 class="bebas">ESTRUCTURAS</h4>
+              <h4 class="bebas">Fachada</h4>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-md-6">
+          <a
+            data-aos="fade-up"
+            href="./img/obras-individuales/san-honorat-26/sant-honorat-interiores-1.jpg"
+            data-lightbox="san_honorat_26"
+            data-title="Interiores Sant Honorat 26"
+            data-alt="Interiores Sant Honorat 26 large">
+            <img class="img-fluid" src="./img/obras-individuales/san-honorat-26/sant-honorat-interiores-1.jpg" alt="Interiores Sant Honorat 26">
+            <div class="content">
+              <h4 class="bebas">Interiores</h4>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-12">
+          <a
+            data-aos="fade-up"
+            href="./img/obras-individuales/san-honorat-26/sant-honorat-interiores-2.jpg"
+            data-lightbox="san_honorat_26"
+            data-title="Interiores 2 Sant Honorat 26"
+            data-alt="Interiores 2 Sant Honorat 26 large">
+            <img class="img-fluid" src="./img/obras-individuales/san-honorat-26/sant-honorat-interiores-2.jpg" alt="Interiores 2 Sant Honorat 26">
+            <div class="content">
+              <h4 class="bebas">Interiores</h4>
             </div>
           </a>
         </div>
