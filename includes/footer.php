@@ -32,7 +32,7 @@
           <li>
             <i class="fa-solid fa-location-dot"></i>
             <a class="transition" target="_blank" rel="noopener" href="https://maps.app.goo.gl/eQHRCE158dDidXEY9">Av.
-              Tte Gral Donato Alvarez 221 Oficina 105 (C1406BOA)</a>
+              Tte. Gral. Donato Álvarez 221, oficina 105 C1406BOA Ciudad Autónoma de Buenos Aires - Argentina</a>
           </li>
         </ul>
       </div>
