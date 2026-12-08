@@ -549,74 +549,102 @@ echo "
 		<!-- Avance de Obra end -->
 
 		<!-- Galería -->
-		<section class="container galeria">
+    <section class="container galeria">
 
-			<div class="row">
-				<div class="col-md-12">
-					<a
-						data-aos="fade-up"
-						href="./img/obras-individuales/muniz-1060/hall.jpg"
-						data-lightbox="muniz"
-						data-title="Hall Muñiz 1060"
-						data-alt="Hall Muñiz 2 1060 large">
-						<img class="img-fluid" src="./img/obras-individuales/muniz-1060/hall.jpg" alt="hall Muñiz 1060">
-						<div class="content">
-							<h4 class="bebas">Hall</h4>
-						</div>
-					</a>
-				</div>
-			</div>
+      <div class="row">
+        <div class="col-md-12">
+          <a
+            data-aos="fade-up"
+            href="./img/obras-individuales/muniz-1060/muniz-living-cocina.jpg"
+            data-lightbox="muniz"
+            data-title="Living Cocina Muñiz 1060"
+            data-alt="Living Cocina Muñiz 1060 large">
+            <img class="img-fluid" src="./img/obras-individuales/muniz-1060/muniz-living-cocina.jpg" alt="Living Cocina Muñiz 1060">
+            <div class="content">
+              <h4 class="bebas">Living - Cocina</h4>
+            </div>
+          </a>
+        </div>
+      </div>
 
-			<div class="row">
-				<div class="col-md-12">
-					<a
-						data-aos="fade-up"
-						href="./img/obras-individuales/muniz-1060/living.jpg"
-						data-lightbox="muniz"
-						data-title="Living Muñiz 1060"
-						data-alt="Living Muñiz 2 1060 large">
-						<img class="img-fluid" src="./img/obras-individuales/muniz-1060/living.jpg" alt="Living Muñiz 1060">
-						<div class="content">
-							<h4 class="bebas">Living</h4>
-						</div>
-					</a>
-				</div>
-			</div>
+      <div class="row">
+        <div class="col-md-6">
+          <a
+            data-aos="fade-up"
+            href="./img/obras-individuales/muniz-1060/muniz-cocina-1.jpg"
+            data-lightbox="muniz"
+            data-title="Cocina Muñiz 1060"
+            data-alt="Cocina Muñiz 1060 large">
+            <img class="img-fluid" src="./img/obras-individuales/muniz-1060/muniz-cocina-1.jpg" alt="Cocina Muñiz 1060">
+            <div class="content">
+              <h4 class="bebas">Cocina</h4>
+            </div>
+          </a>
+        </div>
 
-			<div class="row">
-				<div class="col-md-12">
-					<a
-						data-aos="fade-up"
-						href="./img/obras-individuales/muniz-1060/interior-1.jpg"
-						data-lightbox="muniz"
-						data-title="Living Muñiz 1060"
-						data-alt="Living Muñiz 3 1060 large">
-						<img class="img-fluid" src="./img/obras-individuales/muniz-1060/interior-1.jpg" alt="interior 1 - Muñiz 1060">
-						<div class="content">
-							<h4 class="bebas">Interior</h4>
-						</div>
-					</a>
-				</div>
-			</div>
+        <div class="col-md-6">
+          <a
+            data-aos="fade-up"
+            href="./img/obras-individuales/muniz-1060/muniz-cocina-2.jpg"
+            data-lightbox="muniz"
+            data-title="Cocina 2 Muñiz 1060"
+            data-alt="Cocina 2 Muñiz 1060 large">
+            <img class="img-fluid" src="./img/obras-individuales/muniz-1060/muniz-cocina-2.jpg" alt="Cocina 2 Muñiz 1060">
+            <div class="content">
+              <h4 class="bebas">Cocina</h4>
+            </div>
+          </a>
+        </div>
+      </div>
 
-			<div class="row">
-				<div class="col-md-12">
-					<a
-						data-aos="fade-up"
-						href="./img/obras-individuales/muniz-1060/interior-2.jpg"
-						data-lightbox="muniz"
-						data-title="Living Muñiz 1060"
-						data-alt="Living Muñiz 3 1060 large">
-						<img class="img-fluid" src="./img/obras-individuales/muniz-1060/interior-2.jpg" alt="interior 2 - Muñiz 1060">
-						<div class="content">
-							<h4 class="bebas">Interior</h4>
-						</div>
-					</a>
-				</div>
-			</div>
+      <div class="row">
+        <div class="col-md-6">
+          <a
+            data-aos="fade-up"
+            href="./img/obras-individuales/muniz-1060/muniz-bano-1.jpg"
+            data-lightbox="muniz"
+            data-title="Baño Muñiz 1060"
+            data-alt="Baño Muñiz 1060 large">
+            <img class="img-fluid" src="./img/obras-individuales/muniz-1060/muniz-bano-1.jpg" alt="Baño Muñiz 1060">
+            <div class="content">
+              <h4 class="bebas">Baño</h4>
+            </div>
+          </a>
+        </div>
 
-		</section>
-		<!-- Galería end -->
+        <div class="col-md-6">
+          <a
+            data-aos="fade-up"
+            href="./img/obras-individuales/muniz-1060/muniz-bano-2.jpg"
+            data-lightbox="muniz"
+            data-title="Baño 2 Muñiz 1060"
+            data-alt="Baño 2 Muñiz 1060 large">
+            <img class="img-fluid" src="./img/obras-individuales/muniz-1060/muniz-bano-2.jpg" alt="Baño 2 Muñiz 1060">
+            <div class="content">
+              <h4 class="bebas">Baño</h4>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6 offset-md-3">
+          <a
+            data-aos="fade-up"
+            href="./img/obras-individuales/muniz-1060/muniz-habitacion.jpg"
+            data-lightbox="muniz"
+            data-title="Habitación Muñiz 1060"
+            data-alt="Habitación Muñiz 1060 large">
+            <img class="img-fluid" src="./img/obras-individuales/muniz-1060/muniz-habitacion.jpg" alt="Habitación Muñiz 1060">
+            <div class="content">
+              <h4 class="bebas">Habitación</h4>
+            </div>
+          </a>
+        </div>
+      </div>
+
+    </section>
+    <!-- Galería end -->
 
 		<!--  Ubicación -->
 		<section class="ubicacion container-fluid">
