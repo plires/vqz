@@ -107,10 +107,10 @@ $current = 'home';
           </div>
         </div>
 
-        <div class="row">
+        <div class="row justify-content-center">
 
           <!-- Donato -->
-          <div data-aos="fade-up" class="col-sm-6 col-md-4 col-lg-3 item_project">
+          <div data-aos="fade-up" class="col-sm-6 col-md-4 item_project">
             <a href="./donato-221.php" class="content_img">
               <img class="img-fluid img_listado" src="./img/home/listado-donato.jpg" alt="listado donato">
             </a>
@@ -141,7 +141,7 @@ $current = 'home';
           <!-- Donato end -->
 
           <!-- Aranguren -->
-          <div data-aos="fade-up" class="col-sm-6 col-md-4 col-lg-3 item_project">
+          <div data-aos="fade-up" class="col-sm-6 col-md-4 item_project">
             <a href="./aranguren-1061.php" class="content_img">
               <img class="img-fluid img_listado" src="./img/home/listado-aranguren-mod.jpg" alt="listado aranguren">
             </a>
@@ -172,7 +172,7 @@ $current = 'home';
           <!-- Aranguren end -->
 
           <!-- Muniz -->
-          <div data-aos="fade-up" class="col-sm-6 col-md-4 col-lg-3 item_project">
+          <div data-aos="fade-up" class="col-sm-6 col-md-4 item_project">
             <a href="./muniz-1060.php" class="content_img">
               <img class="img-fluid img_listado" src="./img/home/listado-muniz.jpg" alt="listado muniz">
             </a>
@@ -203,7 +203,7 @@ $current = 'home';
           <!-- Muniz end -->
 
           <!-- Casernes -->
-          <div data-aos="fade-up" class="col-sm-6 col-md-4 col-lg-3 item_project">
+          <div data-aos="fade-up" class="col-sm-6 col-md-4 item_project">
             <a href="./placa-casernas-12.php" class="content_img">
               <img class="img-fluid img_listado" src="./img/home/listado-plaza-mod.jpg" alt="listado plaza">
             </a>
@@ -234,7 +234,7 @@ $current = 'home';
           <!-- Casernes end -->
 
           <!-- Sant Honorat 26 -->
-          <div data-aos="fade-up" class="col-sm-6 col-md-4 col-lg-3 item_project">
+          <div data-aos="fade-up" class="col-sm-6 col-md-4 item_project">
             <a href="./san-honorat-26.php" class="content_img">
               <img class="img-fluid img_listado" src="./img/home/listado-san-honorat-26-mod.jpg" alt="listado san honorat 26">
             </a>
@@ -265,7 +265,7 @@ $current = 'home';
           <!-- Sant Honorat 26 end -->
 
           <!-- Puan 888 -->
-          <div data-aos="fade-up" class="col-sm-6 col-md-4 col-lg-3 item_project">
+          <div data-aos="fade-up" class="col-sm-6 col-md-4 item_project">
             <a href="./puan-888.php" class="content_img">
               <img class="img-fluid img_listado" src="./img/home/listado-puan-888.jpg" alt="listado puan 888">
             </a>
@@ -296,7 +296,7 @@ $current = 'home';
           <!-- Puan 888 end -->
 
           <!-- Alberdi 1271 -->
-          <div data-aos="fade-up" class="col-sm-6 col-md-4 col-lg-3 item_project">
+          <div data-aos="fade-up" class="col-sm-6 col-md-4 item_project">
             <a href="./alberdi-1271.php" class="content_img">
               <img class="img-fluid img_listado" src="./img/home/listado-alberdi-1271.jpg" alt="listado alberdi 1271">
             </a>
@@ -327,7 +327,7 @@ $current = 'home';
           <!-- Alberdi 1271 end -->
 
           <!-- Hortiguera 627 -->
-          <div data-aos="fade-up" class="col-sm-6 col-md-4 col-lg-3 item_project">
+          <div data-aos="fade-up" class="col-sm-6 col-md-4 item_project">
             <a href="./hortiguera-627.php" class="content_img">
               <img class="img-fluid img_listado" src="./img/home/listado-hortiguera-627.jpg" alt="listado hortiguera 627">
             </a>
@@ -356,6 +356,37 @@ $current = 'home';
             </div>
           </div>
           <!-- Hortiguera 627 end -->
+
+          <!-- Terry 320 -->
+          <div data-aos="fade-up" class="col-sm-6 col-md-4 item_project">
+            <a href="./terry-320.php" class="content_img">
+              <img class="img-fluid img_listado" src="./img/home/listado-terry-320.webp" alt="listado terry 320">
+            </a>
+            <div class="content_data">
+              <h3 class="bebas">Terry 320</h3>
+              <div class="content_icons">
+                <div class="content_caracteristicas">
+                  <div class="caracteristica">
+                    <img class="img-fluid" src="./img/home/icono-argentina-color.png" alt="icono argentina terry">
+                    <p>argentina</p>
+                  </div>
+                  <div class="caracteristica">
+                    <img class="img-fluid" src="./img/home/icono-lanzamiento.png" alt="icono lanzamiento terry">
+                    <p>LANZAMIENTO 2027</p>
+                  </div>
+                  <div class="caracteristica">
+                    <img class="img-fluid" src="./img/home/icono-obra.png" alt="icono obra terry">
+                    <p>EN OBRA</p>
+                  </div>
+                </div>
+                <a class="ver_mas transition" href="./terry-320.php">
+                  <i class="fa-solid fa-circle-plus"></i>
+                  VER
+                </a>
+              </div>
+            </div>
+          </div>
+          <!-- Terry 320 end -->
 
         </div>
 

@@ -59,6 +59,38 @@
 .proyectos_home {
   margin-top: 0 !important;
 }
+
+/* Stretch the gray texture (set in common.css from 768px) so it covers most of the grid height */
+@media (min-width: 768px) {
+  .proyectos_home {
+    background-size: 130% 75%;
+  }
+}
+
+/* Larger card overlay text from 1400px, now that the 3-column grid leaves more room.
+   Icons keep their size: they are already at their natural 60px. */
+@media (min-width: 1400px) {
+  .proyectos_home .item_project .content_data {
+    width: 65%;
+    padding: 20px;
+  }
+
+  .proyectos_home .item_project .content_data h3 {
+    font-size: 2.1rem;
+  }
+
+  .proyectos_home .item_project .content_data .content_icons p {
+    font-size: 0.85rem;
+  }
+
+  .proyectos_home .item_project .content_data .content_icons a {
+    font-size: 1.1rem;
+  }
+
+  .proyectos_home .item_project .content_data .content_icons i {
+    font-size: 1.5rem;
+  }
+}
 /* Proyectos Home end */
 
 /* Ubicaciones */
