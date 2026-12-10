@@ -148,6 +148,35 @@
 }
 /* San Honorat 26 end */
 
+/* Terry 320 */
+.terry_320 .video {
+  background: url("../img/obras-individuales/terry-320/terry-header.webp");
+  background-size: cover;
+  background-position: 50% 50% !important;
+}
+
+/* !important because the shared alberdi_1271 address rules use it from 768px up.
+   The padding offsets the trailing letter-spacing so the centered word stays aligned with the number. */
+.obra_detalle.terry_320 .direccion .calle {
+  letter-spacing: 0.72em !important;
+  padding-left: 0.72em !important;
+}
+
+@media (min-width: 768px) {
+  .obra_detalle.terry_320 .direccion .calle {
+    letter-spacing: 1.19em !important;
+    padding-left: 1.19em !important;
+  }
+}
+
+@media (min-width: 1200px) {
+  .obra_detalle.terry_320 .direccion .calle {
+    letter-spacing: 0.9em !important;
+    padding-left: 0.9em !important;
+  }
+}
+/* Terry 320 end */
+
 /* Sant Honorat */
 .san_honorat_24 .direccion .calle {
   letter-spacing: 0;

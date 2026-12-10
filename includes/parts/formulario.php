@@ -20,6 +20,7 @@ $formOriginPages = [
 	'pueyrredon-434.php'    => 'Pueyrredon 434',
 	'san-honorat-24.php'    => 'San Honorat 24',
 	'san-honorat-26.php'    => 'Sant Honorat 26',
+	'terry-320.php'         => 'Terry 320',
 ];
 $formOriginFile = basename(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH));
 if ($formOriginFile === '' || substr($formOriginFile, -4) !== '.php') {

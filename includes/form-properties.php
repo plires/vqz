@@ -18,6 +18,7 @@ const FORM_PROPERTY_GROUPS = [
 		'puan-888'       => 'Puan 888',
 		'alberdi-1271'   => 'J.B. Alberdi 1271',
 		'hortiguera-627' => 'Hortiguera 627',
+		'terry-320'      => 'Terry 320',
 	],
 	'España' => [
 		'placa-casernas-12' => 'Plaça de les Casernes 12',
