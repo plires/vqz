@@ -67,7 +67,7 @@
             <div class="content_banderas">
               <img class="bandera" src="./img/home/icono-argentina-color.png" alt="bandera argentina whatsapp">
             </div>
-            <p><a href="https://wa.me/5491135901700" target="_blank" rel="noopener">(+54 9 11) 3590 - 1700</a></p>
+            <p class="contacto_whatsapp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> <a href="https://wa.me/5491135901700" target="_blank" rel="noopener">(+54 9 11) 3590 - 1700</a></p>
           </div>
         </div>
         <div data-aos="fade-up" class="col-md-12 content_data">

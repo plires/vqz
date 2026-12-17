@@ -40,6 +40,11 @@
 	text-decoration: underline;
 }
 
+/* WhatsApp brand green icon, same as the footer */
+.page_contacto .data .contacto_whatsapp i {
+	color: #25d366;
+}
+
 .page_contacto .data .content_data_whit_bandera .content_banderas {
 	height: 100%;
 	padding-right: 5px;
